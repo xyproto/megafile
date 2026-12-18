@@ -15,7 +15,7 @@ import (
 	"github.com/xyproto/vt"
 )
 
-const versionString = "MegaFile 1.7.15"
+const versionString = "MegaFile 1.7.16"
 
 func main() {
 	if len(os.Args) > 1 {
