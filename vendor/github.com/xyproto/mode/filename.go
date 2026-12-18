@@ -78,7 +78,7 @@ func Detect(filename string) Mode {
 		mode = Config
 	case ext == ".fish":
 		mode = Fish
-	case ext == ".oil" || ext == ".ysh":
+	case ext == ".oil" || ext == ".ysh" || baseFilename == "TINYBUILD":
 		mode = Oil
 	case ext == ".sh" || ext == ".install" || ext == ".ksh" || ext == ".tcsh" || ext == ".bash" || ext == ".zsh" || ext == ".local" || ext == ".profile" || baseFilename == "PKGBUILD" || baseFilename == "APKBUILD" || (strings.HasPrefix(baseFilename, ".") && strings.Contains(baseFilename, "sh")): // This last part covers .bashrc, .zshrc etc
 		mode = Shell
@@ -114,6 +114,8 @@ func Detect(filename string) Mode {
 			mode = Agda
 		case ".amber":
 			mode = Amber
+		case ".b":
+			mode = Brim
 		case ".bas", ".module", ".frm", ".cls", ".ctl", ".vbp", ".vbg", ".form", ".gambas":
 			mode = Basic
 		case ".bat":
@@ -126,7 +128,7 @@ func Detect(filename string) Mode {
 			mode = Battlestar
 		case ".c":
 			mode = C
-		case ".c3":
+		case ".c3", ".c3c":
 			mode = C3
 		case ".cb", ".cbl", ".cob", ".cby", ".cobol":
 			mode = COBOL
@@ -257,6 +259,8 @@ func Detect(filename string) Mode {
 			mode = Nmap
 		case ".nu":
 			mode = Nushell
+		case ".8o":
+			mode = Octo
 		case ".odin":
 			mode = Odin
 		case ".ok":
